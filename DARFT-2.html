@@ -1,0 +1,2641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Happy Birthday Smriti! 🎉</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- jsPDF CDN for real downloadable Gift PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "Inter", "sans-serif"],
+              sans: ["Inter", '"Plus Jakarta Sans"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Base reset & mobile viewport locking */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background-color: #09090b;
+        font-family: "Inter", sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+
+      /* Story Shell: Full-bleed on mobile, sleek 9:16 phone frame on desktop */
+      .story-shell {
+        position: relative;
+        width: 100%;
+        height: 100dvh;
+        max-width: 430px;
+        margin: 0 auto;
+        overflow: hidden;
+        transition: background 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @media (min-width: 480px) {
+        body {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 70%);
+        }
+        .story-shell {
+          height: min(860px, 94dvh);
+          border-radius: 36px;
+          box-shadow:
+            0 28px 80px rgba(0, 0, 0, 0.72),
+            0 0 0 1px rgba(255, 255, 255, 0.12);
+        }
+      }
+
+      /* Glassmorphic surfaces */
+      .glass-pill {
+        background: rgba(255, 255, 255, 0.13);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1.5px solid rgba(255, 255, 255, 0.24);
+        transition:
+          transform 0.16s ease,
+          background 0.25s ease,
+          border-color 0.25s ease,
+          opacity 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .glass-pill:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .glass-pill.selected {
+        background: rgba(255, 255, 255, 0.26);
+        border-color: rgba(255, 255, 255, 0.85);
+        box-shadow:
+          0 10px 30px rgba(0, 0, 0, 0.22),
+          0 0 0 1px rgba(255, 255, 255, 0.35);
+      }
+
+      .glass-pill.dimmed {
+        opacity: 0.42;
+        transform: scale(0.98);
+      }
+
+      /* Animations */
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: translateY(16px) scale(0.94);
+        }
+        70% {
+          opacity: 1;
+          transform: translateY(-2px) scale(1.01);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+
+      @keyframes twistShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        15% {
+          transform: translateX(-7px) rotate(-0.8deg);
+        }
+        30% {
+          transform: translateX(7px) rotate(0.8deg);
+        }
+        45% {
+          transform: translateX(-5px) rotate(-0.4deg);
+        }
+        60% {
+          transform: translateX(5px) rotate(0.4deg);
+        }
+        75% {
+          transform: translateX(-2px);
+        }
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
+        }
+        50% {
+          box-shadow: 0 0 28px rgba(251, 191, 36, 0.85);
+        }
+      }
+
+      @keyframes emojiFloatUp {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, 10px) scale(0.5);
+        }
+        20% {
+          opacity: 1;
+          transform: translate(-50%, -18px) scale(1.25);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -110px) scale(1.45);
+        }
+      }
+
+      .animate-slide-in {
+        animation: slideInUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .animate-pop-in {
+        animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .animate-float {
+        animation: floatSlow 3.4s ease-in-out infinite;
+      }
+
+      .animate-shake {
+        animation: twistShake 0.48s ease-in-out;
+      }
+
+      .animate-glow {
+        animation: glowPulse 2s ease-in-out infinite;
+      }
+
+      .floating-emoji {
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        z-index: 50;
+        font-size: 3.4rem;
+        pointer-events: none;
+        animation: emojiFloatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* Anti-screenshot watermark overlay */
+      .watermark-grid {
+        background-image: repeating-linear-gradient(
+          -28deg,
+          rgba(0, 0, 0, 0.28) 0px,
+          rgba(0, 0, 0, 0.28) 1px,
+          transparent 1px,
+          transparent 22px
+        );
+      }
+
+      /* Scratch canvas fade-out */
+      #scratchCanvas {
+        transition: opacity 0.65s ease;
+        touch-action: none;
+      }
+
+      #scratchCanvas.revealed {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Hide scrollbars while allowing emergency scroll on small screens */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main Mobile Story Container -->
+    <main
+      id="storyShell"
+      class="story-shell flex flex-col justify-between text-white"
+    >
+      <!-- Ambient Sparkle & Confetti Canvas -->
+      <canvas
+        id="fxCanvas"
+        class="pointer-events-none absolute inset-0 z-30 h-full w-full"
+      ></canvas>
+
+      <!-- Subtle Decorative Background Glow Orbs -->
+      <div
+        class="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-white/10 blur-3xl"
+      ></div>
+      <div
+        class="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-amber-300/10 blur-3xl"
+      ></div>
+
+      <!-- Top Instagram Story Chrome: Segmented Progress Bars + Profile Header + Audio Toggle -->
+      <header class="relative z-20 px-3.5 pt-3 pb-2">
+        <!-- Segmented Progress Bars -->
+        <div id="progressBars" class="mb-3 flex items-center gap-1"></div>
+
+        <!-- Mini Profile Header (Tap 5x rapidly for hidden tester reset) -->
+        <div class="flex items-center justify-between gap-2">
+          <div
+            id="profileHeaderTrigger"
+            class="flex items-center gap-2.5 min-w-0 cursor-pointer"
+          >
+            <div
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-violet-500 p-[2px] shadow-md"
+            >
+              <div
+                class="flex h-full w-full items-center justify-center rounded-full bg-slate-900 text-xs font-extrabold tracking-tight text-amber-300"
+              >
+                SB
+              </div>
+            </div>
+            <div class="leading-tight truncate">
+              <div class="flex items-center gap-1.5">
+                <span
+                  class="font-display text-sm font-bold tracking-tight text-white"
+                  >@bhrata_shree</span
+                >
+                <span
+                  class="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-200"
+                  >Birthday Special ✨</span
+                >
+              </div>
+              <p id="storySubtitle" class="truncate text-[11px] text-white/75">
+                Just now • For Smriti
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Controls: Slide Counter + Music Mute/Play Toggle Pill -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div
+              id="slideBadge"
+              class="rounded-full bg-black/25 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md"
+            >
+              Intro
+            </div>
+            <button
+              id="audioToggleBtn"
+              aria-label="Toggle birthday music"
+              title="Mute / Play Music"
+              class="flex items-center gap-1 rounded-full bg-black/30 px-2.5 py-1 text-[11px] font-semibold text-white ring-1 ring-white/20 backdrop-blur-md transition active:scale-90"
+            >
+              <span id="audioIcon">🔊</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Story Content Area -->
+      <section
+        id="storyStage"
+        class="no-scrollbar relative z-20 flex flex-1 flex-col justify-center overflow-y-auto px-5 pb-6 pt-1"
+      ></section>
+
+      <!-- Subtle Toast Notification (never uses alert) -->
+      <div
+        id="toastBanner"
+        class="pointer-events-none absolute bottom-5 left-1/2 z-40 -translate-x-1/2 translate-y-6 rounded-full bg-slate-950/90 px-4 py-2 text-xs font-semibold text-amber-200 opacity-0 shadow-xl ring-1 ring-amber-300/30 backdrop-blur-md transition-all duration-300 whitespace-nowrap"
+      ></div>
+    </main>
+
+    <script>
+      /**
+       * =========================================================================
+       * 0. EASY-TO-EDIT CONFIGURATION
+       * =========================================================================
+       */
+      const CONFIG = {
+        physicsPdfUrl:
+          "https://drive.google.com/file/d/1NaOSjy4sCoMaeS4NJUkS8XupTn6Cj0Ur/view?usp=sharing",
+        chemistryPdfUrl:
+          "https://drive.google.com/file/d/1RU7y-gTFURuTHIibAkIdTbkursiNzBGE/view?usp=sharing",
+        claimedKey: "smriti_claimed_gift",
+        secretUpgradeKey: "smriti_secret_upgraded",
+        seenIdsKey: "smriti_seen_q_ids",
+        recipientName: "Smriti Arya",
+        senderName: "Shwet Bhaiya",
+      };
+
+      /**
+       * =========================================================================
+       * 1. STORY DATA: GRADIENTS, 20-QUESTION POOL & PERMANENT REPLAY FINALE (Q21)
+       * =========================================================================
+       */
+      const GRADIENTS = [
+        "linear-gradient(155deg, #1e1b4b 0%, #4c1d95 48%, #be185d 100%)",
+        "linear-gradient(155deg, #0f172a 0%, #312e81 50%, #7c3aed 100%)",
+        "linear-gradient(155deg, #7c2d12 0%, #c2410c 48%, #db2777 100%)",
+        "linear-gradient(155deg, #3b0764 0%, #6d28d9 52%, #ec4899 100%)",
+        "linear-gradient(155deg, #172554 0%, #1d4ed8 52%, #0d9488 100%)",
+        "linear-gradient(155deg, #4a044e 0%, #a21caf 50%, #f97316 100%)",
+        "linear-gradient(155deg, #1e1b4b 0%, #4338ca 52%, #e11d48 100%)",
+        "linear-gradient(155deg, #0c4a6e 0%, #0284c7 48%, #6366f1 100%)",
+        "linear-gradient(155deg, #881337 0%, #e11d48 48%, #f59e0b 100%)",
+        "linear-gradient(155deg, #1e1b4b 0%, #5b21b6 50%, #0ea5e9 100%)",
+        "linear-gradient(155deg, #312e81 0%, #7e22ce 50%, #f43f5e 100%)",
+        "linear-gradient(155deg, #0f172a 0%, #1e1b4b 55%, #78350f 100%)",
+      ];
+
+      const ALL_QUESTIONS = [
+        {
+          id: 1,
+          q: "It's 2:00 AM and my room light is still on. What am I actually doing?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "Coding a game or turning my entire life into an anime RPG leveling system.",
+              banter:
+                "Haan haan, coding hi kar raha tha... oh wait, nahi! Teri Physics aur Chemistry practicals ke liye raat bhar grind maine kiya hai! Zero gratitude!",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Panic-finishing someone's school project at the last possible minute.",
+              banter:
+                "Shukar hai yaad hai! Haan, teri hi Physics & Chemistry practicals ke liye raat bhar jaag ke grind kiya hai maine. Award toh banta hai mujhe, par chal tera birthday hai!",
+            },
+          ],
+        },
+        {
+          id: 2,
+          q: "If I suddenly disappear into the kitchen for an hour, what's coming out?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "A surprisingly solid homemade meal I'm way too proud of.",
+              banter:
+                "Chef Shwet ki kadra karni seekh le behen, aisa khana roz-roz naseeb nahi hota.MasterChef vibes recognize kiye tune, respect! Par tareef karne mein itni kanjoosi kyun?",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "A massive pile of dishes and a 'trust the process' speech.",
+              banter:
+                "Bas bartan hi dikhte hain tujhe! Chef ka struggle aur mehnat koi nahi dekhta is ghar mein.",
+            },
+          ],
+        },
+        {
+          id: 3,
+          q: "Pick my ultimate comfort movie night:",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "Vivah or Prem Ratan Dhan Payo—pure family drama, zero apologies.",
+              banter:
+                "Sanskaari aur family-man hoon main, aaj kal ke logon ko classic cinema ki samajh kahan.",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Bingeing One Piece or Solo Leveling like my life depends on it.",
+              banter:
+                "Arre ek episode dekhne baitho toh sab bolte hain 'kitna cartoon dekhta hai'. Anime hai woh, emotion hai! Peak fiction ki koi izzat hi nahi!",
+            },
+          ],
+        },
+        {
+          id: 4,
+          q: "How do I handle a huge, noisy party?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "Politely survive for 20 minutes, then mentally teleport home.",
+              banter:
+                "VIP entry, quick appearance, aur smooth exit—classy logon ka yahi style hota hai.",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Find one corner, one close friend, and ignore the rest of the room.",
+              banter:
+                "Arre ek episode dekhne baitho toh sab bolte hain 'kitna cartoon dekhta hai'. Anime hai woh, emotion hai! Peak fiction ki koi izzat hi nahi! Itne shor mein sar phat jata hai mera, koi puchta bhi nahi ki bhai zinda hai ya nahi.",
+            },
+          ],
+        },
+        {
+          id: 5,
+          q: "What is my most chaotic 'random side quest' hobby?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "Sculpting tiny air-dry clay figurines like a miniature-world architect.",
+              banter:
+                "Artist hoon bhai, chhote se clay mein jaan daal deta hoon. Ek din museum mein lagenge mere pieces. YAADEIN ka VIP pass sirf tujhe milega, khush reh.",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Writing a 162-chapter survival fantasy epic in my head (and NotebookLM).",
+              banter:
+                "Abhi mazaak uda le, jab Kindle bestseller banunga tab autograph ke liye line mein lagna!",
+            },
+          ],
+        },
+        {
+          id: 6,
+          q: "When you ask me for a favor, what's my signature move?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "Complain for 5 minutes straight, then quietly get it done anyway.",
+              banter:
+                "5 minute complain karna mera birthright hai! Kaam toh kar deta hoon na, uski koi value nahi! Kaam toh phir bhi main hi karta hoon hamesha.",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Act completely unbothered, then over-engineer the solution at midnight.",
+              banter:
+                "Perfectionist hoon behen, aadha-adhoora kaam tere bhai ki dictionary mein hai hi nahi.",
+            },
+          ],
+        },
+        {
+          id: 7,
+          q: "If I had a free weekend with zero responsibilities, where are you finding me?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "On a train heading somewhere new with a window seat.",
+              banter:
+                "Window seat aur travel vibes—bilkul sahi guess! Kabhi spotify pr mere liye travel playlist to banao.",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Locked in with my laptop, building some retro terminal or 2D game.",
+              banter:
+                "Nerd bolne ka tareeka thoda casual hai! Weekend pe bhi coding karta rehta hoon, na chain hai na sukoon. Koi mera laptop chheen lo yaar.",
+            },
+          ],
+        },
+        {
+          id: 8,
+          q: "What's the fastest way to annoy me?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "Messing with my bookshelf and desk setup or interrupting me mid-focus.",
+              banter:
+                "Sab pata hai tujhe, fir bhi jaan-boojh ke wahi karti hai! Kya milega itna tang karke?",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Taking credit for something I spent 3 hours helping you with.",
+              banter:
+                "At least maan toh liya ki credit churaati hai! Chalo koi baat nahi, chhoti behen hai—itna credit toh tere liye chhod hi sakta hoon main.",
+            },
+          ],
+        },
+        {
+          id: 9,
+          q: "How do I react when I actually pull off something cool?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "Don't make a big scene—just a quiet 'nice, that worked' is enough.",
+              banter:
+                "Asli legends shor nahi machate, bas quietly kaam tamaam karte hain. Aura dekh rahi ho?",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Pretend it was effortless while secretly feeling like the main character.",
+              banter:
+                "Main character hoon toh feel bhi na karoon? Thodi si hype dene mein tera kya jaata hai!",
+            },
+          ],
+        },
+        {
+          id: 10,
+          q: "Be honest: what's my actual role as your older brother?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "Unofficial tech support, tutor, and last-minute crisis manager.",
+              banter:
+                "All-in-one premium package mila hai tujhe free mein, lifetime warranty ke saath!",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Professional teaser who still shows up when it actually counts.",
+              banter:
+                "Teaser pehle bola, helpful baad mein! Priority dekh rahe ho iski?! Bas tang khinchne ka ilzaam lagate raho, jab mushkil aati hai tab sabse pehle main hi khada milta hoon.",
+            },
+          ],
+        },
+        {
+          id: 11,
+          q: "If you open my browser right now, what's the chaos looking like?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "47 open tabs of Java errors, retro CRT designs, and random mythology wikis.",
+              banter:
+                "Ek tab band karu toh lagta hai poora dimaag format ho jayega. RAM aur main, dono ro rahe hain.",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Half-filled shopping carts of cool tech I'm 'definitely buying after my next milestone.'",
+              banter:
+                "Self-control dekh rahi ho apne bhai ka? Wishlist bhari hai par discipline rock-solid hai.",
+            },
+          ],
+        },
+        {
+          id: 12,
+          q: "What's my toxic trait when it comes to organizing my life?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "Turning under blanket in cozy bed. Time will handle it all.",
+              banter:
+                "Itna hard mode laga rakha hai zindagi mein, thoda sa aalas karu toh khud ka system hi mujhe penalty de deta hai.",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Spending 3 hours building the perfect tracker instead of just doing the task.",
+              banter:
+                "Preparation hi aadhi jeet hoti hai, behen. Har koi tere bhai jaisa visionary architect nahi hota.",
+            },
+          ],
+        },
+        {
+          id: 13,
+          q: "If we're on a train journey together, where am I definitely sitting?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "Glued to the window seat, earphones in, acting like it's a Bollywood montage.",
+              banter:
+                "Window seat mil bhi jaye toh koi na koi seat exchange maangne aa jata hai. Chain se main character bhi nahi banne dete.",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Checking the route, timing, and snacks like an unpaid tour manager.",
+              banter:
+                "Maan ya na maan, mere bina toh tum log agle station pe hi kho jaoge. VIP travel guide mil rakha hai free mein.",
+            },
+          ],
+        },
+        {
+          id: 14,
+          q: "How do I react when someone praises me in front of a big crowd?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "Instantly awkward—just want the floor to swallow me whole.",
+              banter:
+                "Public mein tareef sunke system crash ho jata hai mera. Shanti se side mein bol diya karo yaar.",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Smile politely, act humble, and replay that compliment in my head for 3 days.",
+              banter:
+                "Arre, real legends show-off nahi karte. Thodi si izzat toh deserve karta hi hoon waise.",
+            },
+          ],
+        },
+        {
+          id: 15,
+          q: "What's sitting on my desk right now that you're strictly NOT allowed to touch?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "My multi-device Bluetooth keyboard and perfectly arranged setup.",
+              banter:
+                "Ek button idhar-udhar hua na toh seedha court case. Par maan na padega, setup ekdum pro lagta hai.",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Half-finished air-dry clay figurines drying in peace.",
+              banter: "Pehle kuchh bne tab to touch krne ka din aaye..hehe.",
+            },
+          ],
+        },
+        {
+          id: 16,
+          q: "When I'm deep into a rabbit hole at night, what am I probably reading?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "Mythology lore—Hanuman, Sun Wukong, or creepy Bengali folklore like Nishir Daak.",
+              banter:
+                "Raat ke 2 baje horror folklore padh ke khud hi dar jata hoon, upar se koi baat karle to alag problem aa jayegi.",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Deep psychology books to figure out how human brains (and my own) work.",
+              banter:
+                "Intellectual vibes samajh rahi ho? Isiliye tere saare drama ka root cause 2 second mein pakad leta hoon.",
+            },
+          ],
+        },
+        {
+          id: 17,
+          q: "What happens if you ask me to help you study or check your notes?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "I accidentally turn into a full CBSE examiner and format a whole question paper.",
+              banter:
+                "Free mein top-tier tuition mil rahi hai tujhe, bahar jaati toh mahine ka hazaaro lagta!",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "I get you completely distracted and start narrating an entire anime or story plot explaining why you have to watch it.",
+              banter:
+                "Itni masterpiece story sunata hoon pure passion se, aur tu bas 'haan bhaiya, notes dikhao' bolke dil tod deti hai.",
+            },
+          ],
+        },
+        {
+          id: 18,
+          q: "If I suddenly get super quiet for two hours, what's the reason?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "Overthinking in depression.",
+              banter:
+                "Dimaag mein 47 tabs khule rehte hain aur ek mein gaana baj raha hota hai. Thak gaya hoon apna hi intelligence sambhal ke.",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Quietly plotting something cool (like this exact birthday surprise).",
+              banter:
+                "Haan haan, taaliyan bajti rehni chahiye. Tere bhai jaisa last-minute clutch player pure sheher mein nahi milega.",
+            },
+          ],
+        },
+        {
+          id: 19,
+          q: "What's my honest opinion on huge, loud social gatherings?",
+          options: [
+            {
+              key: "A",
+              type: "V",
+              text: "Give me 2 close friends and good food over 100 strangers any day.",
+              banter:
+                "Quality over quantity, behen. High-standard banda hoon, har kisi ko apna time nahi deta.",
+            },
+            {
+              key: "B",
+              type: "C",
+              text: "Social battery drops from 100% to 4% in the first 13 minutes.",
+              banter:
+                "Zabardasti le jaate hain sab, aur wahan jaake bas kone mein khade hoke ghar jaane ka wait karo.",
+            },
+          ],
+        },
+        {
+          id: 20,
+          q: "If I had to pick a superpower in real life, which one am I grabbing first?",
+          options: [
+            {
+              key: "A",
+              type: "C",
+              text: "Pausing time so I can finally finish all my pending side quests and sleep.",
+              banter:
+                "24 ghante kam padte hain yaar, na neend poori hoti hai na projects. Time-stop bina guzara nahi.",
+            },
+            {
+              key: "B",
+              type: "V",
+              text: "Building an AI bot like JARVIS that handles all my boring work while I chill.",
+              banter:
+                "Smart work bolte hain isko! Jab mera PC bot ready hoga na, sabse pehle tera homework usi se karwaunga.",
+            },
+          ],
+        },
+      ];
+
+      const Q21_FINALE = {
+        id: 21,
+        q: "Chalo ab sach-sach bolo: I am the best brother and this is the best birthday gift ever. Agree?",
+        yesText: "100% YES! Best Bhaiya, Best Gift 🏆",
+        yesBanter:
+          "Shabaash! Akhir sach maan hi liya. Itni der lagane ki kya zaroorat thi? Ab jao, enjoy karo apna birthday! 😉🏆",
+        noText: "Nahi, itna bhi khaas nahi tha 🙄",
+        blockedBanters: [
+          {
+            emoji: "😤",
+            text: "Error 404: Jhuth bolne ka option disabled hai. Dobara try kar!",
+          },
+          {
+            emoji: "🤨",
+            text: "Physics aur Chemistry ka project bhool gayi kya? Seedha YES daba.",
+          },
+          {
+            emoji: "🤡",
+            text: "Ye button sirf dikhane ke liye hai, kaam nahi karega. Nice try!",
+          },
+          {
+            emoji: "🚫",
+            text: "Access Denied! Best brother ke khilaaf koi vote nahi chalega.",
+          },
+          {
+            emoji: "💀",
+            text: "Itni himmat? Birthday hai isiliye chhod raha hoon, ab chup-chaap Option A daba.",
+          },
+          {
+            emoji: "😂",
+            text: "Jitni baar bhi dabayegi, main hi jeetunga. Meri website, mere rules!",
+          },
+          {
+            emoji: "🙄",
+            text: "Thak gayi hogi NO daba-daba ke. Ab sach accept kar le behen.",
+          },
+          {
+            emoji: "🕵️",
+            text: "Alert: Ungrateful sibling detected! Auto-redirecting to Option A in your dreams.",
+          },
+          {
+            emoji: "💅",
+            text: "Main itna cool bhai hoon ki NO button ne khud resign kar diya.",
+          },
+          {
+            emoji: "🫠",
+            text: "Uff, ye zidd! Lagta hai aaj cake ka sabse bada piece mujhe hi khana padega.",
+          },
+          {
+            emoji: "📢",
+            text: "Breaking News: Smriti ne phir se galat button dabaya. Public naraaz hai!",
+          },
+          {
+            emoji: "🛑",
+            text: "Ruko zara, sabar karo! Itni aasani se deny karne dunga kya?",
+          },
+          {
+            emoji: "🤖",
+            text: "System Override: Only truth is accepted on this server. Tap YES.",
+          },
+          {
+            emoji: "🎭",
+            text: "Acting band kar aur maan le—is se better gift pure Gaya mein nahi milta.",
+          },
+          {
+            emoji: "🏆",
+            text: "Option B is under maintenance till 2099. Kripya Option A chunein!",
+          },
+        ],
+      };
+
+      /**
+       * =========================================================================
+       * 2. OFFLINE POLYPHONIC WEB AUDIO API "HAPPY BIRTHDAY" SYNTHESIZER
+       * =========================================================================
+       */
+      let audioCtx = null;
+      let isMuted = false;
+      let activeOscillators = [];
+
+      function unlockAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass =
+              window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+        } catch (e) {
+          console.warn("AudioContext unavailable:", e);
+        }
+      }
+
+      function stopBirthdayMelody() {
+        activeOscillators.forEach((osc) => {
+          try {
+            osc.stop();
+          } catch (_) {}
+        });
+        activeOscillators = [];
+      }
+
+      function playBirthdayMelody() {
+        stopBirthdayMelody();
+        if (isMuted) return;
+        unlockAudioContext();
+        if (!audioCtx) return;
+
+        // Polyphonic Happy Birthday: [melodyHz, harmonyHz, durationSec]
+        const notes = [
+          [261.63, 196.0, 0.24],
+          [261.63, 196.0, 0.16],
+          [293.66, 196.0, 0.4],
+          [261.63, 196.0, 0.4],
+          [349.23, 261.63, 0.4],
+          [329.63, 261.63, 0.72],
+          [261.63, 196.0, 0.24],
+          [261.63, 196.0, 0.16],
+          [293.66, 196.0, 0.4],
+          [261.63, 196.0, 0.4],
+          [392.0, 293.66, 0.4],
+          [349.23, 261.63, 0.72],
+          [261.63, 196.0, 0.24],
+          [261.63, 196.0, 0.16],
+          [523.25, 329.63, 0.4],
+          [440.0, 349.23, 0.4],
+          [349.23, 261.63, 0.4],
+          [329.63, 261.63, 0.4],
+          [293.66, 220.0, 0.72],
+          [466.16, 349.23, 0.24],
+          [466.16, 349.23, 0.16],
+          [440.0, 349.23, 0.4],
+          [349.23, 261.63, 0.4],
+          [392.0, 293.66, 0.4],
+          [349.23, 261.63, 0.85],
+        ];
+
+        let t = audioCtx.currentTime + 0.08;
+        notes.forEach(([mel, harm, dur]) => {
+          // Melody voice (warm triangle)
+          const osc1 = audioCtx.createOscillator();
+          const gain1 = audioCtx.createGain();
+          osc1.type = "triangle";
+          osc1.frequency.setValueAtTime(mel, t);
+          gain1.gain.setValueAtTime(0.001, t);
+          gain1.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
+          gain1.gain.exponentialRampToValueAtTime(0.001, t + dur - 0.02);
+          osc1.connect(gain1);
+          gain1.connect(audioCtx.destination);
+          osc1.start(t);
+          osc1.stop(t + dur);
+          activeOscillators.push(osc1);
+
+          // Soft harmony voice (sine)
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.type = "sine";
+          osc2.frequency.setValueAtTime(harm, t);
+          gain2.gain.setValueAtTime(0.001, t);
+          gain2.gain.exponentialRampToValueAtTime(0.07, t + 0.04);
+          gain2.gain.exponentialRampToValueAtTime(0.001, t + dur - 0.02);
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+          osc2.start(t);
+          osc2.stop(t + dur);
+          activeOscillators.push(osc2);
+
+          t += dur + 0.03;
+        });
+      }
+
+      /**
+       * =========================================================================
+       * 3. STORAGE HELPERS, STATE & SLIDE DECK BUILDER
+       * =========================================================================
+       */
+      let mode = "first"; // 'first' | 'replay'
+      let slides = [];
+      let currentSlideIdx = 0;
+      let comicScore = 0;
+      let voucherScore = 0;
+      let isRevealed = false;
+      let fakeoutTimer = null;
+      let noClickCount = 0;
+
+      const storyShell = document.getElementById("storyShell");
+      const storyStage = document.getElementById("storyStage");
+      const progressBars = document.getElementById("progressBars");
+      const slideBadge = document.getElementById("slideBadge");
+      const storySubtitle = document.getElementById("storySubtitle");
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const audioIcon = document.getElementById("audioIcon");
+      const toastBanner = document.getElementById("toastBanner");
+      const profileHeaderTrigger = document.getElementById(
+        "profileHeaderTrigger",
+      );
+
+      function getClaimedGift() {
+        try {
+          const val = localStorage.getItem(CONFIG.claimedKey);
+          return val === "comic" || val === "voucher" ? val : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveClaimedGift(type) {
+        try {
+          localStorage.setItem(CONFIG.claimedKey, type);
+        } catch (_) {}
+      }
+
+      function isSecretlyUpgraded() {
+        try {
+          return localStorage.getItem(CONFIG.secretUpgradeKey) === "true";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function silentlyUpgradeGift() {
+        try {
+          localStorage.setItem(CONFIG.secretUpgradeKey, "true");
+        } catch (_) {}
+      }
+
+      function getSeenQuestionIds() {
+        try {
+          const raw = localStorage.getItem(CONFIG.seenIdsKey);
+          return raw ? JSON.parse(raw) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveSeenQuestionIds(ids) {
+        try {
+          const existing = new Set(getSeenQuestionIds());
+          ids.forEach((id) => existing.add(id));
+          localStorage.setItem(
+            CONFIG.seenIdsKey,
+            JSON.stringify([...existing]),
+          );
+        } catch (_) {}
+      }
+
+      function showToast(msg) {
+        toastBanner.textContent = msg;
+        toastBanner.classList.remove("opacity-0", "translate-y-6");
+        toastBanner.classList.add("opacity-100", "translate-y-0");
+        setTimeout(() => {
+          toastBanner.classList.add("opacity-0", "translate-y-6");
+          toastBanner.classList.remove("opacity-100", "translate-y-0");
+        }, 2400);
+      }
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      /**
+       * Builds the slide deck:
+       * - 'first': Intro -> Q1 -> Fakeout -> 4 random from Q2–Q20 -> Scratch Finale
+       * - 'replay': Intro -> 9 random from Q1–Q20 (prioritizing unseen) -> Q21 (Blocked NO) -> Replay End Screen
+       */
+      function buildSlideDeck(runMode) {
+        mode = runMode;
+        comicScore = 0;
+        voucherScore = 0;
+        isRevealed = false;
+        noClickCount = 0;
+        slides = [{ type: "intro" }];
+
+        if (runMode === "first") {
+          const q1 = ALL_QUESTIONS[0];
+          const randomFour = shuffleArray(ALL_QUESTIONS.slice(1)).slice(0, 4);
+          saveSeenQuestionIds([q1.id, ...randomFour.map((q) => q.id)]);
+
+          slides.push({ type: "quiz", question: q1, qNum: 1, qTotal: 5 });
+          slides.push({ type: "fakeout" });
+          randomFour.forEach((q, idx) => {
+            slides.push({
+              type: "quiz",
+              question: q,
+              qNum: idx + 2,
+              qTotal: 5,
+            });
+          });
+          slides.push({ type: "finale_gift" });
+        } else {
+          const seen = new Set(getSeenQuestionIds());
+          const unseenPool = shuffleArray(
+            ALL_QUESTIONS.filter((q) => !seen.has(q.id)),
+          );
+          const seenPool = shuffleArray(
+            ALL_QUESTIONS.filter((q) => seen.has(q.id)),
+          );
+          const nineQuestions = [...unseenPool, ...seenPool].slice(0, 9);
+          saveSeenQuestionIds(nineQuestions.map((q) => q.id));
+
+          nineQuestions.forEach((q, idx) => {
+            slides.push({
+              type: "quiz",
+              question: q,
+              qNum: idx + 1,
+              qTotal: 10,
+            });
+          });
+          slides.push({ type: "q21_finale", qNum: 10, qTotal: 10 });
+          slides.push({ type: "finale_replay" });
+        }
+      }
+
+      /**
+       * =========================================================================
+       * 4. AMBIENT SPARKLES & CONFETTI CANNON ENGINE
+       * =========================================================================
+       */
+      const fxCanvas = document.getElementById("fxCanvas");
+      const fxCtx = fxCanvas.getContext("2d");
+      let particles = [];
+      let ambientMode = true;
+
+      function resizeFxCanvas() {
+        const rect = storyShell.getBoundingClientRect();
+        fxCanvas.width = rect.width;
+        fxCanvas.height = rect.height;
+      }
+
+      function spawnAmbientSparkles(count = 24) {
+        particles = particles.filter((p) => p.kind !== "sparkle");
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            kind: "sparkle",
+            x: Math.random() * fxCanvas.width,
+            y: Math.random() * fxCanvas.height,
+            r: Math.random() * 2.2 + 1,
+            vy: -(Math.random() * 0.45 + 0.15),
+            vx: (Math.random() - 0.5) * 0.25,
+            alpha: Math.random() * 0.65 + 0.2,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      function fireConfettiCannon(burstCount = 95) {
+        const colors = [
+          "#fbbf24",
+          "#f472b6",
+          "#38bdf8",
+          "#a78bfa",
+          "#34d399",
+          "#ffffff",
+        ];
+        const cx = fxCanvas.width / 2;
+        const cy = fxCanvas.height * 0.36;
+        for (let i = 0; i < burstCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 7 + 2.5;
+          particles.push({
+            kind: "confetti",
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            w: Math.random() * 7 + 4,
+            h: Math.random() * 4 + 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.22,
+            life: 1,
+          });
+        }
+      }
+
+      function animateFx() {
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          if (p.kind === "sparkle") {
+            if (!ambientMode) continue;
+            p.y += p.vy;
+            p.x += p.vx;
+            p.phase += 0.04;
+            if (p.y < -10) {
+              p.y = fxCanvas.height + 10;
+              p.x = Math.random() * fxCanvas.width;
+            }
+            const twinkle = (Math.sin(p.phase) + 1) * 0.5;
+            fxCtx.save();
+            fxCtx.globalAlpha = p.alpha * (0.35 + twinkle * 0.65);
+            fxCtx.fillStyle = "#fef3c7";
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          } else if (p.kind === "confetti") {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.14;
+            p.vx *= 0.985;
+            p.rot += p.vrot;
+            p.life -= 0.0085;
+            if (p.life <= 0 || p.y > fxCanvas.height + 30) {
+              particles.splice(i, 1);
+              continue;
+            }
+            fxCtx.save();
+            fxCtx.globalAlpha = Math.min(1, p.life * 1.4);
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.fillStyle = p.color;
+            fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            fxCtx.restore();
+          }
+        }
+        requestAnimationFrame(animateFx);
+      }
+
+      /**
+       * =========================================================================
+       * 5. CHROME & PROGRESS BAR UPDATER
+       * =========================================================================
+       */
+      function updateChrome() {
+        const slide = slides[currentSlideIdx];
+        storyShell.style.background =
+          GRADIENTS[currentSlideIdx % GRADIENTS.length];
+
+        progressBars.innerHTML = "";
+        for (let i = 0; i < slides.length; i++) {
+          const track = document.createElement("div");
+          track.className =
+            "h-[3px] flex-1 overflow-hidden rounded-full bg-white/25";
+          const fill = document.createElement("div");
+          fill.className =
+            "h-full rounded-full bg-white transition-all duration-500";
+          fill.style.width = i <= currentSlideIdx ? "100%" : "0%";
+          track.appendChild(fill);
+          progressBars.appendChild(track);
+        }
+
+        if (slide.type === "intro") {
+          slideBadge.textContent = getClaimedGift() ? "Welcome Back" : "Intro";
+          storySubtitle.textContent = "Birthday Special • For Smriti";
+          ambientMode = true;
+        } else if (slide.type === "fakeout") {
+          slideBadge.textContent = "🎂 Surprise!";
+          storySubtitle.textContent = "Grand Birthday Wish";
+          ambientMode = true;
+        } else if (slide.type === "quiz") {
+          slideBadge.textContent =
+            mode === "replay" ? `Q ${slide.qNum}/10` : `Q ${slide.qNum}/5`;
+          storySubtitle.textContent =
+            mode === "replay"
+              ? "10/10 Sibling Roast Mode 🔥"
+              : "Sibling Exposure Check 👀";
+          ambientMode = false;
+        } else if (slide.type === "q21_finale") {
+          slideBadge.textContent = "Q 10/10 🏆";
+          storySubtitle.textContent = "Final Verdict Time";
+          ambientMode = false;
+        } else if (slide.type === "finale_gift") {
+          slideBadge.textContent = "Gift Unlock 🎁";
+          storySubtitle.textContent = "One-Time Claim 🔒";
+          ambientMode = true;
+        } else if (slide.type === "finale_replay") {
+          slideBadge.textContent = "10/10 Done 😂";
+          storySubtitle.textContent = "Free Entertainment Complete";
+          ambientMode = true;
+        }
+      }
+
+      /**
+       * =========================================================================
+       * 6. SLIDE RENDERERS
+       * =========================================================================
+       */
+      function renderCurrentSlide() {
+        if (fakeoutTimer) {
+          clearTimeout(fakeoutTimer);
+          fakeoutTimer = null;
+        }
+        stopBirthdayMelody();
+        updateChrome();
+
+        const slide = slides[currentSlideIdx];
+        if (slide.type === "intro") renderIntroSlide();
+        else if (slide.type === "quiz") renderQuizSlide(slide);
+        else if (slide.type === "fakeout") renderFakeoutSlide();
+        else if (slide.type === "q21_finale") renderQ21FinaleSlide();
+        else if (slide.type === "finale_gift") renderGiftFinaleSlide();
+        else if (slide.type === "finale_replay") renderReplayFinaleSlide();
+      }
+
+      // --- SLIDE 0: INTRO / WELCOME-BACK SCREEN ---
+      function renderIntroSlide() {
+        const claimed = getClaimedGift();
+
+        if (claimed) {
+          const claimedLabel =
+            claimed === "voucher"
+              ? "Official Birthday Voucher 🎟️"
+              : "Custom Sibling Comic Strip 🎨";
+          storyStage.innerHTML = `
+          <div class="animate-slide-in flex flex-col items-center text-center">
+            <div class="animate-float mb-3 flex h-20 w-20 items-center justify-center rounded-3xl bg-white/15 text-4xl shadow-xl ring-1 ring-white/30 backdrop-blur-md">
+              🎂
+            </div>
+
+            <span class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-200 ring-1 ring-emerald-300/40">
+              Gift Claimed 🔒 • ${claimedLabel}
+            </span>
+
+            <h1 class="font-display mb-2 text-3xl font-extrabold leading-tight tracking-tight text-white">
+              Welcome Back,<br />
+              <span class="bg-gradient-to-r from-amber-200 via-yellow-100 to-pink-200 bg-clip-text text-transparent">Smriti! 🎉</span>
+            </h1>
+
+            <p class="mb-5 max-w-[320px] text-[13.5px] leading-relaxed text-white/85">
+              Your birthday gift is safely locked in. Download it anytime or jump into the full 10/10 roast quiz!
+            </p>
+
+            <div class="flex w-full max-w-[320px] flex-col gap-2.5">
+              <button
+                id="welcomeDownloadGiftBtn"
+                class="animate-glow font-display w-full rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-xl transition-transform active:scale-95"
+              >
+                🎁 Download Your Gift PDF
+              </button>
+
+              <button
+                id="welcomeReplayBtn"
+                class="font-display w-full rounded-2xl bg-white px-5 py-3.5 text-sm font-extrabold text-indigo-950 shadow-lg transition-transform active:scale-95"
+              >
+                Play the 10/10 Sibling Roast Quiz 🔁
+              </button>
+
+              <div class="mt-1 grid grid-cols-2 gap-2">
+                <a
+                  href="${CONFIG.physicsPdfUrl}"
+                  target="_blank"
+                  download="Physics_Practical_Solar_Energy_Smriti.pdf"
+                  class="glass-pill flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white"
+                >
+                  <span>📘</span><span>Physics PDF</span>
+                </a>
+                <a
+                  href="${CONFIG.chemistryPdfUrl}"
+                  target="_blank"
+                  download="Chemistry_Practical_Project_Smriti.pdf"
+                  class="glass-pill flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white"
+                >
+                  <span>🧪</span><span>Chem PDF</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+
+          document
+            .getElementById("welcomeDownloadGiftBtn")
+            .addEventListener("click", () => {
+              generateAndDownloadGiftPdf(claimed);
+            });
+          document
+            .getElementById("welcomeReplayBtn")
+            .addEventListener("click", () => {
+              unlockAudioContext();
+              buildSlideDeck("replay");
+              currentSlideIdx = 1;
+              renderCurrentSlide();
+            });
+          return;
+        }
+
+        // First-time Intro
+        storyStage.innerHTML = `
+        <div class="animate-slide-in flex flex-col items-center text-center">
+          <div class="animate-float mb-4 flex h-24 w-24 items-center justify-center rounded-3xl bg-white/15 text-5xl shadow-xl ring-1 ring-white/30 backdrop-blur-md">
+            🎂
+          </div>
+
+          <span class="mb-3 inline-flex items-center gap-1.5 rounded-full bg-amber-300/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/35">
+            ✨ Official Birthday Story
+          </span>
+
+          <h1 class="font-display mb-3.5 text-4xl font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-sm">
+            Happy Birthday,<br />
+            <span class="bg-gradient-to-r from-amber-200 via-yellow-100 to-pink-200 bg-clip-text text-transparent">Smriti! 🎂</span>
+          </h1>
+
+          <p class="mb-7 max-w-[330px] text-[15px] leading-relaxed text-white/90">
+            No boring birthday texts this year. Tap to start your
+            <span class="font-semibold text-amber-200">How well do you know your sibling? Lets Check</span>!
+            <span class="mt-1.5 block text-xs text-white/75">(Think before you answer - wrong answer will cost you your giftttttt.)</span>
+          </p>
+
+          <button
+            id="startBtn"
+            class="font-display w-full max-w-[310px] rounded-2xl bg-white px-6 py-4 text-base font-extrabold text-indigo-950 shadow-xl shadow-black/25 transition-transform duration-150 active:scale-95"
+          >
+            Start Sibling Check 🎂
+          </button>
+        </div>
+      `;
+
+        document.getElementById("startBtn").addEventListener("click", () => {
+          unlockAudioContext();
+          buildSlideDeck("first");
+          currentSlideIdx = 1;
+          renderCurrentSlide();
+        });
+      }
+
+      // --- STANDARD QUIZ SLIDE (Q1–Q20) ---
+      function renderQuizSlide(slide) {
+        const item = slide.question;
+        const counterText =
+          mode === "replay"
+            ? `Question ${slide.qNum} / 10`
+            : `Question ${slide.qNum} of ${slide.qTotal}`;
+
+        storyStage.innerHTML = `
+        <div class="animate-slide-in flex w-full flex-col">
+          <div class="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white/90 backdrop-blur-md">
+            ${counterText}
+          </div>
+
+          <h2 class="font-display mb-5 text-[21px] font-extrabold leading-snug tracking-tight text-white drop-shadow-sm">
+            ${item.q}
+          </h2>
+
+          <div class="flex flex-col gap-3">
+            ${item.options
+              .map(
+                (opt, idx) => `
+              <button
+                data-opt-idx="${idx}"
+                class="option-btn glass-pill flex w-full items-start gap-3.5 rounded-2xl p-4 text-left text-white shadow-lg"
+              >
+                <span class="font-display mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/20 text-xs font-extrabold text-white">
+                  ${opt.key}
+                </span>
+                <span class="text-[14.5px] font-medium leading-snug text-white/95">
+                  ${opt.text}
+                </span>
+              </button>
+            `,
+              )
+              .join("")}
+          </div>
+
+          <div id="banterSlot" class="mt-4 min-h-[126px]"></div>
+        </div>
+      `;
+
+        const optionBtns = storyStage.querySelectorAll(".option-btn");
+        const banterSlot = document.getElementById("banterSlot");
+
+        optionBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosenIdx = Number(btn.dataset.optIdx);
+            const chosenOpt = item.options[chosenIdx];
+
+            optionBtns.forEach((b, i) => {
+              b.disabled = true;
+              if (i === chosenIdx) b.classList.add("selected");
+              else b.classList.add("dimmed");
+            });
+
+            if (chosenOpt.type === "C") comicScore++;
+            else voucherScore++;
+
+            const isLastFirstRunQ =
+              mode === "first" && slide.qNum === slide.qTotal;
+            const nextLabel = isLastFirstRunQ ? "Unlock My Gift 🎁" : "Next →";
+
+            banterSlot.innerHTML = `
+            <div class="animate-pop-in flex flex-col gap-3">
+              <div class="rounded-2xl rounded-tl-md bg-slate-950/75 p-4 shadow-xl ring-1 ring-white/20 backdrop-blur-md">
+                <div class="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                  <span>💬 shwet_bhaiya replied</span>
+                </div>
+                <p class="text-[13.5px] font-medium leading-relaxed text-white">
+                  “${chosenOpt.banter}”
+                </p>
+              </div>
+
+              <button
+                id="nextStoryBtn"
+                class="font-display w-full rounded-2xl bg-white px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg transition-transform duration-150 active:scale-95"
+              >
+                ${nextLabel}
+              </button>
+            </div>
+          `;
+
+            document
+              .getElementById("nextStoryBtn")
+              .addEventListener("click", () => {
+                currentSlideIdx++;
+                renderCurrentSlide();
+              });
+          });
+        });
+      }
+
+      // --- SLIDE 2: GRAND BIRTHDAY WISH FAKE-OUT (After Q1 on First Run) ---
+      function renderFakeoutSlide() {
+        fireConfettiCannon(115);
+        playBirthdayMelody();
+
+        storyStage.innerHTML = `
+        <div id="fakeoutCard" class="animate-slide-in flex w-full flex-col items-center text-center">
+          <div class="mb-2 text-5xl animate-float">🎉🎂✨</div>
+
+          <span class="mb-2 inline-flex items-center gap-1 rounded-full bg-amber-300/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/40">
+            🎵 Happy Birthday Anthem Playing
+          </span>
+
+          <h2 class="font-display mb-2 text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow">
+            Happy Birthday<br />
+            <span class="bg-gradient-to-r from-amber-200 via-yellow-100 to-pink-200 bg-clip-text text-transparent">Smriti! 🎉</span>
+          </h2>
+
+          <p class="mb-5 max-w-[320px] text-[13.5px] leading-relaxed text-white/90">
+            Here are your birthday gift -- practical projects—all done and ready to print! Go celebrate your day 🥳
+          </p>
+
+          <!-- Practical PDF Download Buttons -->
+          <div class="flex w-full flex-col gap-2.5">
+            <a
+              href="${CONFIG.physicsPdfUrl}"
+              target="_blank"
+              download="Physics_Practical_Solar_Energy_Smriti.pdf"
+              class="glass-pill flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-sm font-bold text-white shadow-lg"
+            >
+              <span>📘</span>
+              <span>Download Physics Practical PDF</span>
+            </a>
+
+            <a
+              href="${CONFIG.chemistryPdfUrl}"
+              download="Chemistry_Practical_Project_Smriti.pdf"
+              target="_blank"
+              class="glass-pill flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-sm font-bold text-white shadow-lg"
+            >
+              <span>🧪</span>
+              <span>Download Chemistry Practical PDF</span>
+            </a>
+          </div>
+
+          <!-- 4.5-Second Delayed Twist Slot -->
+          <div id="twistSlot" class="mt-5 w-full min-h-[115px]"></div>
+        </div>
+      `;
+
+        fakeoutTimer = setTimeout(() => {
+          const card = document.getElementById("fakeoutCard");
+          const twistSlot = document.getElementById("twistSlot");
+          if (!card || !twistSlot) return;
+
+          card.classList.add("animate-shake");
+          twistSlot.innerHTML = `
+          <div class="animate-pop-in rounded-2xl bg-slate-950/85 p-3.5 text-left shadow-2xl ring-2 ring-amber-400/75 backdrop-blur-md">
+            <p class="mb-3 text-[13.5px] font-bold leading-snug text-amber-200">
+              Go..Its done bro. Mil gya na tera gift. Bas ho gya, jao 😏
+            </p>
+            <button
+              id="continueQuizBtn"
+              class="animate-glow font-display w-full rounded-xl bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 px-4 py-3 text-sm font-extrabold text-slate-950 transition-transform active:scale-95"
+            >
+              Quiz Continue Krna hai ?? →
+            </button>
+          </div>
+        `;
+
+          document
+            .getElementById("continueQuizBtn")
+            .addEventListener("click", () => {
+              currentSlideIdx++;
+              renderCurrentSlide();
+            });
+        }, 7000);
+      }
+
+      // --- PERMANENT REPLAY FINALE: Q21 (BLOCKED NO OPTION) ---
+      function renderQ21FinaleSlide() {
+        let lastBanterIdx = -1;
+
+        storyStage.innerHTML = `
+        <div class="animate-slide-in flex w-full flex-col">
+          <div class="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-300/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/40">
+            Question 10 / 10 • Final Boss 🏆
+          </div>
+
+          <h2 class="font-display mb-5 text-[21px] font-extrabold leading-snug tracking-tight text-white drop-shadow-sm">
+            ${Q21_FINALE.q}
+          </h2>
+
+          <div class="flex flex-col gap-3">
+            <!-- Option A: Allowed -->
+            <button
+              id="q21YesBtn"
+              class="glass-pill flex w-full items-start gap-3.5 rounded-2xl p-4 text-left text-white shadow-lg"
+            >
+              <span class="font-display mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-300/30 text-xs font-extrabold text-amber-200">
+                A
+              </span>
+              <span class="text-[14.5px] font-semibold leading-snug text-white">
+                ${Q21_FINALE.yesText}
+              </span>
+            </button>
+
+            <!-- Option B: Blocked -->
+            <button
+              id="q21NoBtn"
+              class="glass-pill flex w-full items-start gap-3.5 rounded-2xl p-4 text-left text-white shadow-lg"
+            >
+              <span class="font-display mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/20 text-xs font-extrabold text-white">
+                B
+              </span>
+              <span class="text-[14.5px] font-medium leading-snug text-white/95">
+                ${Q21_FINALE.noText}
+              </span>
+            </button>
+          </div>
+
+          <div id="q21BanterSlot" class="mt-4 min-h-[126px]"></div>
+        </div>
+      `;
+
+        const yesBtn = document.getElementById("q21YesBtn");
+        const noBtn = document.getElementById("q21NoBtn");
+        const banterSlot = document.getElementById("q21BanterSlot");
+
+        function spawnFloatingEmoji(emoji) {
+          const el = document.createElement("div");
+          el.className = "floating-emoji";
+          el.textContent = emoji;
+          storyShell.appendChild(el);
+          setTimeout(() => el.remove(), 1100);
+        }
+
+        noBtn.addEventListener("click", () => {
+          noClickCount++;
+          // Pick random banter without immediate repeat
+          let idx;
+          do {
+            idx = Math.floor(Math.random() * Q21_FINALE.blockedBanters.length);
+          } while (
+            idx === lastBanterIdx &&
+            Q21_FINALE.blockedBanters.length > 1
+          );
+          lastBanterIdx = idx;
+
+          const chosen = Q21_FINALE.blockedBanters[idx];
+
+          // Trigger shake animation cleanly
+          noBtn.classList.remove("animate-shake");
+          void noBtn.offsetWidth;
+          noBtn.classList.add("animate-shake");
+
+          spawnFloatingEmoji(chosen.emoji);
+
+          banterSlot.innerHTML = `
+          <div class="animate-pop-in rounded-2xl rounded-tl-md bg-rose-950/80 p-4 shadow-xl ring-1 ring-rose-400/50 backdrop-blur-md">
+            <div class="mb-1 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-200">
+              <span>${chosen.emoji} Option B Blocked</span>
+              <span class="opacity-75">Attempts: ${noClickCount}</span>
+            </div>
+            <p class="text-[13.5px] font-medium leading-relaxed text-white">
+              “${chosen.text}”
+            </p>
+          </div>
+        `;
+        });
+
+        yesBtn.addEventListener("click", () => {
+          yesBtn.disabled = true;
+          noBtn.disabled = true;
+          yesBtn.classList.add("selected");
+          noBtn.classList.add("dimmed");
+
+          // SECRET UPGRADE: Silently unlock Tier 2 with ZERO notification or hint
+          silentlyUpgradeGift();
+          fireConfettiCannon(75);
+
+          banterSlot.innerHTML = `
+          <div class="animate-pop-in flex flex-col gap-3">
+            <div class="rounded-2xl rounded-tl-md bg-slate-950/80 p-4 shadow-xl ring-1 ring-amber-300/40 backdrop-blur-md">
+              <div class="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                <span>💬 shwet_bhaiya replied</span>
+              </div>
+              <p class="text-[13.5px] font-medium leading-relaxed text-white">
+                “${Q21_FINALE.yesBanter}”
+              </p>
+            </div>
+
+            <button
+              id="finishReplayBtn"
+              class="font-display w-full rounded-2xl bg-white px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg transition-transform active:scale-95"
+            >
+              See Final Scorecard →
+            </button>
+          </div>
+        `;
+
+          document
+            .getElementById("finishReplayBtn")
+            .addEventListener("click", () => {
+              currentSlideIdx++;
+              renderCurrentSlide();
+            });
+        });
+      }
+
+      // --- ANTI-SCREENSHOT SNEAK PEEK MARKUP ---
+      function getSneakPeekMarkup(giftType) {
+        if (giftType === "voucher") {
+          return `
+          <div class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-slate-950">
+            <div class="pointer-events-none h-full w-full scale-110 select-none bg-gradient-to-br from-slate-900 via-indigo-950 to-amber-950 p-5 blur-[5.5px] opacity-80">
+              <div class="flex justify-between border-b border-amber-400/40 pb-2">
+                <span class="text-xs font-bold text-amber-300">OFFICIAL BIRTHDAY VOUCHER</span>
+                <span>🎟️</span>
+              </div>
+              <div class="my-5 text-center font-display text-5xl font-extrabold text-amber-300">₹₹₹</div>
+              <div class="space-y-1 text-xs text-amber-100">
+                <div>Issued To: Smriti Arya</div>
+                <div>Code: SMRITI-XXXX-XXXX</div>
+              </div>
+            </div>
+
+            <div class="watermark-grid absolute inset-0 flex flex-col items-center justify-center bg-black/35 p-4 text-center">
+              <div class="rounded-xl bg-slate-950/90 px-4 py-3 shadow-2xl ring-2 ring-amber-400/70">
+                <div class="mb-1 text-2xl">🎟️</div>
+                <p class="font-display text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                  🔒 SNEAK PEEK ONLY • NO SCREENSHOT TRICKS 😂
+                </p>
+                <p class="mt-1.5 text-[11.5px] text-white/90">
+                  You unlocked an <span class="font-bold text-amber-200">Official Birthday Voucher</span>!<br />
+                  Download the real PDF below.
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+        }
+
+        return `
+        <div class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-amber-50">
+          <div class="pointer-events-none grid h-full w-full scale-110 grid-cols-2 gap-2 p-3 blur-[5px] opacity-85">
+            <div class="rounded-lg bg-amber-200 border-2 border-indigo-950 p-2">
+              <div class="h-3 w-12 rounded bg-indigo-950 mb-2"></div>
+              <div class="h-12 w-12 rounded-full bg-pink-400 mx-auto"></div>
+            </div>
+            <div class="rounded-lg bg-indigo-950 border-2 border-indigo-950 p-2">
+              <div class="h-3 w-12 rounded bg-amber-300 mb-2"></div>
+              <div class="h-10 w-16 rounded bg-sky-400 mx-auto"></div>
+            </div>
+            <div class="rounded-lg bg-sky-200 border-2 border-indigo-950 p-2">
+              <div class="h-10 w-10 rounded-full bg-indigo-500 mx-auto mt-3"></div>
+            </div>
+            <div class="rounded-lg bg-pink-200 border-2 border-indigo-950 p-2">
+              <div class="h-10 w-14 rounded bg-pink-500 mx-auto mt-3"></div>
+            </div>
+          </div>
+
+          <div class="watermark-grid absolute inset-0 flex flex-col items-center justify-center bg-black/35 p-4 text-center">
+            <div class="rounded-xl bg-slate-950/90 px-4 py-3 shadow-2xl ring-2 ring-amber-400/70">
+              <div class="mb-1 text-2xl">🎨</div>
+              <p class="font-display text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                🔒 SNEAK PEEK ONLY • NO SCREENSHOT TRICKS 😂
+              </p>
+              <p class="mt-1.5 text-[11.5px] text-white/90">
+                You unlocked a <span class="font-bold text-amber-200">Custom Sibling Comic Strip</span>!<br />
+                Download the real PDF below.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+      }
+
+      // --- SLIDE 7: SCRATCH-TO-REVEAL FINALE (First Run) ---
+      function renderGiftFinaleSlide() {
+        let giftType = getClaimedGift();
+        if (!giftType) {
+          // Tie-breaker: Voucher
+          giftType = comicScore > voucherScore ? "comic" : "voucher";
+        }
+
+        isRevealed = false;
+
+        const teaseText =
+          giftType === "voucher"
+            ? "Psst... 👀 You unlocked the Birthday Voucher, par agar thode aur sentimental answers deti toh ek Custom Sibling Comic Strip bhi mil sakti thi!"
+            : "Psst... 👀 You unlocked the Custom Sibling Comic Strip, par agar thoda aur smart khelti toh ₹1,000 ka Official Birthday Voucher bhi mil sakta tha!";
+
+        storyStage.innerHTML = `
+        <div class="animate-slide-in flex w-full flex-col items-center text-center">
+          <span class="mb-1.5 inline-flex items-center gap-1 rounded-full bg-amber-300/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/35">
+            ✨ Quiz Complete!
+          </span>
+
+          <h2 class="font-display mb-3 text-[19px] font-extrabold leading-snug text-white">
+            Your answers just exposed what you actually want 👀
+          </h2>
+
+          <!-- Interactive Scratch-to-Reveal Card -->
+          <div id="scratchWrapper" class="relative mb-2 h-[215px] w-full overflow-hidden rounded-2xl shadow-2xl ring-2 ring-amber-300/60">
+            <div class="h-full w-full">
+              ${getSneakPeekMarkup(giftType)}
+            </div>
+            <canvas id="scratchCanvas" class="absolute inset-0 h-full w-full cursor-pointer rounded-2xl"></canvas>
+          </div>
+
+          <button id="instantRevealBtn" class="mb-2 text-xs font-semibold text-amber-200/90 underline decoration-amber-200/50 underline-offset-4">
+            Tap to Reveal
+          </button>
+
+          <!-- Post-Reveal Actions -->
+          <div id="postRevealBox" class="pointer-events-none flex w-full flex-col gap-2.5 opacity-0 transition-opacity duration-500">
+            <button
+              id="downloadGiftPdfBtn"
+              class="animate-glow font-display flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-xl transition-transform active:scale-95"
+            >
+              <span>🎁</span>
+              <span>Download Official Gift PDF</span>
+            </button>
+
+            <!-- Tease Box for the OTHER gift -->
+            <div class="rounded-2xl bg-slate-950/65 p-3 text-left text-[12px] leading-relaxed text-white/90 ring-1 ring-white/15 backdrop-blur-md">
+              ${teaseText}
+            </div>
+
+            <button
+              id="replayFullQuizBtn"
+              class="glass-pill font-display w-full rounded-xl px-4 py-2.5 text-xs font-bold text-white"
+            >
+              Play Full 10/10 Quiz (Just for Fun &amp; Banter) 🔁
+            </button>
+          </div>
+        </div>
+      `;
+
+        document
+          .getElementById("downloadGiftPdfBtn")
+          .addEventListener("click", () => {
+            generateAndDownloadGiftPdf(giftType);
+          });
+
+        document
+          .getElementById("replayFullQuizBtn")
+          .addEventListener("click", () => {
+            buildSlideDeck("replay");
+            currentSlideIdx = 1;
+            renderCurrentSlide();
+          });
+
+        initScratchCard(giftType);
+      }
+
+      // --- REPLAY END SCREEN (Pure Banter, Identical Download Button, Zero Upgrade Hint) ---
+      function renderReplayFinaleSlide() {
+        fireConfettiCannon(70);
+        const claimed = getClaimedGift() || "voucher";
+
+        storyStage.innerHTML = `
+        <div class="animate-slide-in flex w-full flex-col items-center text-center">
+          <div class="mb-2.5 flex h-18 w-18 items-center justify-center rounded-3xl bg-white/15 px-5 py-3 text-4xl shadow-xl ring-1 ring-white/30 backdrop-blur-md">
+            😂🏆
+          </div>
+
+          <span class="mb-2 inline-flex items-center gap-1 rounded-full bg-rose-400/20 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-rose-200 ring-1 ring-rose-300/40">
+            10/10 Sibling Roast Complete
+          </span>
+
+          <h2 class="font-display mb-2.5 text-2xl font-extrabold leading-tight text-white">
+            No Second Gift! 😂
+          </h2>
+
+          <div class="mb-4 w-full rounded-2xl bg-slate-950/75 p-4 text-[13.5px] leading-relaxed text-white/95 shadow-xl ring-1 ring-white/20 backdrop-blur-md">
+            “Ek hi gift milta hai, baaki sirf free ka entertainment tha 😂”
+          </div>
+
+          <!-- Playful 10/10 Scorecard -->
+          <div class="mb-4 grid w-full grid-cols-2 gap-2.5 text-center">
+            <div class="rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur-md">
+              <div class="font-display text-2xl font-extrabold text-amber-300">10/10</div>
+              <div class="text-[11px] font-semibold text-white/80">Questions Survived</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur-md">
+              <div class="font-display text-2xl font-extrabold text-pink-300">${noClickCount}</div>
+              <div class="text-[11px] font-semibold text-white/80">Blocked "NO" Taps 😂</div>
+            </div>
+          </div>
+
+          <div class="flex w-full flex-col gap-2.5">
+            <!-- Identical-looking download button (silently serves Tier 2 upgraded PDF!) -->
+            <button
+              id="replayDownloadGiftBtn"
+              class="animate-glow font-display w-full rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-xl transition-transform active:scale-95"
+            >
+              🎁 Download Your Gift PDF
+            </button>
+
+            <button
+              id="playAnotherSetBtn"
+              class="glass-pill font-display w-full rounded-xl px-4 py-3 text-xs font-bold text-white"
+            >
+              Play Another Random 10/10 Set 🔁
+            </button>
+          </div>
+        </div>
+      `;
+
+        document
+          .getElementById("replayDownloadGiftBtn")
+          .addEventListener("click", () => {
+            generateAndDownloadGiftPdf(claimed);
+          });
+
+        document
+          .getElementById("playAnotherSetBtn")
+          .addEventListener("click", () => {
+            buildSlideDeck("replay");
+            currentSlideIdx = 1;
+            renderCurrentSlide();
+          });
+      }
+
+      /**
+       * =========================================================================
+       * 7. METALLIC GOLD HTML5 CANVAS SCRATCH-OFF LOGIC
+       * =========================================================================
+       */
+      function initScratchCard(giftType) {
+        const wrapper = document.getElementById("scratchWrapper");
+        const canvas = document.getElementById("scratchCanvas");
+        const instantBtn = document.getElementById("instantRevealBtn");
+        const postRevealBox = document.getElementById("postRevealBox");
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+        const rect = wrapper.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width));
+        canvas.height = Math.max(1, Math.floor(rect.height));
+
+        // Brushed metallic gold foil
+        const grad = ctx.createLinearGradient(
+          0,
+          0,
+          canvas.width,
+          canvas.height,
+        );
+        grad.addColorStop(0, "#d97706");
+        grad.addColorStop(0.28, "#fde68a");
+        grad.addColorStop(0.52, "#f59e0b");
+        grad.addColorStop(0.78, "#fef3c7");
+        grad.addColorStop(1, "#b45309");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Diagonal sheen lines
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+        ctx.lineWidth = 1.5;
+        for (
+          let i = -canvas.height;
+          i < canvas.width + canvas.height;
+          i += 14
+        ) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i - canvas.height * 0.5, canvas.height);
+          ctx.stroke();
+        }
+
+        // Dashed inner border
+        ctx.strokeStyle = "rgba(120, 53, 15, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 5]);
+        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+        ctx.setLineDash([]);
+
+        // Prompt text
+        ctx.fillStyle = "#451a03";
+        ctx.font = '800 16px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(
+          "SCRATCH HERE WITH",
+          canvas.width / 2,
+          canvas.height / 2 - 12,
+        );
+        ctx.fillText("YOUR THUMB ✨", canvas.width / 2, canvas.height / 2 + 12);
+        ctx.font = "600 11px Inter, sans-serif";
+        ctx.fillStyle = "rgba(69, 26, 3, 0.78)";
+        ctx.fillText(
+          "(One-time gift claim)",
+          canvas.width / 2,
+          canvas.height / 2 + 36,
+        );
+
+        let isDrawing = false;
+        let moveCount = 0;
+
+        function triggerReveal() {
+          if (isRevealed) return;
+          isRevealed = true;
+          saveClaimedGift(giftType);
+          canvas.classList.add("revealed");
+          if (instantBtn) instantBtn.classList.add("hidden");
+          postRevealBox.classList.remove("opacity-0", "pointer-events-none");
+          postRevealBox.classList.add("opacity-100");
+          fireConfettiCannon(110);
+        }
+
+        function getCoords(e) {
+          const bounds = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return {
+            x: ((clientX - bounds.left) / bounds.width) * canvas.width,
+            y: ((clientY - bounds.top) / bounds.height) * canvas.height,
+          };
+        }
+
+        function scratchAt(x, y) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          ctx.arc(x, y, 26, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        function checkScratchPercentage() {
+          const imgData = ctx.getImageData(
+            0,
+            0,
+            canvas.width,
+            canvas.height,
+          ).data;
+          let cleared = 0;
+          const step = 16;
+          const totalSamples = imgData.length / step;
+          for (let i = 3; i < imgData.length; i += step) {
+            if (imgData[i] < 128) cleared++;
+          }
+          if (cleared / totalSamples >= 0.4) triggerReveal();
+        }
+
+        function handleStart(e) {
+          if (isRevealed) return;
+          isDrawing = true;
+          const { x, y } = getCoords(e);
+          scratchAt(x, y);
+        }
+
+        function handleMove(e) {
+          if (!isDrawing || isRevealed) return;
+          if (e.cancelable) e.preventDefault();
+          const { x, y } = getCoords(e);
+          scratchAt(x, y);
+          moveCount++;
+          if (moveCount % 6 === 0) checkScratchPercentage();
+        }
+
+        function handleEnd() {
+          if (!isDrawing || isRevealed) return;
+          isDrawing = false;
+          checkScratchPercentage();
+        }
+
+        canvas.addEventListener("mousedown", handleStart);
+        window.addEventListener("mousemove", handleMove);
+        window.addEventListener("mouseup", handleEnd);
+
+        canvas.addEventListener("touchstart", handleStart, { passive: true });
+        canvas.addEventListener("touchmove", handleMove, { passive: false });
+        canvas.addEventListener("touchend", handleEnd);
+
+        if (instantBtn) instantBtn.addEventListener("click", triggerReveal);
+      }
+
+      /**
+       * =========================================================================
+       * 8. REAL jsPDF GIFT GENERATION (4 DISTINCT PDFs — SECRET TIER 1 vs TIER 2)
+       * =========================================================================
+       */
+
+      const GIFT_LINKS = {
+        voucher: {
+          tier1:
+            "https://drive.google.com/uc?export=download&id=1_CvTZH8Jx8X0WiAZOnWa7cm5R54JIiEv",
+          tier2:
+            "https://drive.google.com/uc?export=download&id=17-tBUC_HJXAR-jZY8SSpFONVqrBXMCED",
+        },
+        comic: {
+          tier1:
+            "https://drive.google.com/file/d/16XDEPjgUNaBTGp7PpalptOy3MwMLkbGM/view?usp=sharing",
+          tier2: "",
+        },
+      };
+
+      function generateAndDownloadGiftPdf(giftType) {
+        const tier = isSecretlyUpgraded() ? "tier2" : "tier1";
+        const giftUrl = GIFT_LINKS[giftType]?.[tier];
+
+        if (!giftUrl || !giftUrl.trim()) {
+          showToast("Gift coming a bit late.");
+          return;
+        }
+
+        window.open(giftUrl, "_blank", "noopener,noreferrer");
+
+        if (giftType === "voucher") {
+          showToast("Opening your Official Birthday Voucher! 🎟️");
+        } else {
+          showToast("Opening your Official Sibling Comic! 🎨");
+        }
+      }
+
+      function generateAndDownloadGiftPdf12(giftType) {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast("PDF engine loading... please tap again!");
+          return;
+        }
+
+        const { jsPDF } = window.jspdf;
+        const upgraded = isSecretlyUpgraded();
+        const todayStr = new Date().toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+
+        if (giftType === "voucher") {
+          if (!upgraded) {
+            generateVoucherTier1Pdf(jsPDF, todayStr);
+          } else {
+            generateVoucherTier2Pdf(jsPDF, todayStr);
+          }
+          showToast("Official Birthday Voucher PDF downloaded! 🎟️");
+          return;
+        }
+
+        if (!upgraded) {
+          generateComicTier1Pdf(jsPDF, todayStr);
+        } else {
+          generateComicTier2Pdf(jsPDF, todayStr);
+        }
+        showToast("Official Sibling Comic PDF downloaded! 🎨");
+      }
+
+      // --- VOUCHER TIER 1 (Half Prize: ₹500) ---
+      function generateVoucherTier1Pdf(jsPDF, todayStr) {
+        const doc = new jsPDF({
+          orientation: "landscape",
+          unit: "mm",
+          format: "a4",
+        });
+        const W = 297,
+          H = 210;
+
+        doc.setFillColor(255, 251, 235);
+        doc.rect(0, 0, W, H, "F");
+
+        doc.setDrawColor(217, 119, 6);
+        doc.setLineWidth(2);
+        doc.roundedRect(14, 14, W - 28, H - 28, 6, 6, "S");
+        doc.setDrawColor(251, 191, 36);
+        doc.setLineWidth(0.7);
+        doc.roundedRect(18, 18, W - 36, H - 36, 4, 4, "S");
+
+        doc.setFillColor(217, 119, 6);
+        doc.roundedRect(W / 2 - 55, 26, 110, 11, 3, 3, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text("OFFICIAL BIRTHDAY VOUCHER", W / 2, 33.2, { align: "center" });
+
+        doc.setTextColor(120, 53, 15);
+        doc.setFontSize(56);
+        doc.text("INR 500", W / 2, 72, { align: "center" });
+
+        doc.setFontSize(13);
+        doc.setTextColor(180, 83, 9);
+        doc.text("VALID FOR SNACKS, TREATS & SHOPPING", W / 2, 83, {
+          align: "center",
+        });
+
+        doc.setFillColor(254, 243, 199);
+        doc.setDrawColor(245, 158, 11);
+        doc.roundedRect(36, 94, W - 72, 52, 4, 4, "FD");
+
+        doc.setTextColor(30, 27, 75);
+        doc.setFontSize(13);
+        doc.text(`Issued To:  ${CONFIG.recipientName}`, 48, 108);
+        doc.text(`Issued By:  ${CONFIG.senderName}`, 48, 119);
+        doc.text(`Date:  ${todayStr}`, 48, 130);
+        doc.setTextColor(180, 83, 9);
+        doc.text("Coupon Code:  SMRITI-BDAY-500", 48, 141);
+
+        doc.setTextColor(100, 116, 139);
+        doc.setFont("helvetica", "italic");
+        doc.setFontSize(10);
+        doc.text(
+          "Redeemable anytime with Shwet Bhaiya. Happy Birthday Smriti!",
+          W / 2,
+          164,
+          { align: "center" },
+        );
+
+        doc.setDrawColor(120, 53, 15);
+        doc.line(200, 180, 260, 180);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("Authorized Signature (Shwet)", 230, 185, { align: "center" });
+
+        doc.save("Smriti_Birthday_Voucher.pdf");
+      }
+
+      // --- VOUCHER TIER 2 (Secretly Upgraded Full Prize: ₹1,000 VIP) ---
+      function generateVoucherTier2Pdf(jsPDF, todayStr) {
+        const doc = new jsPDF({
+          orientation: "landscape",
+          unit: "mm",
+          format: "a4",
+        });
+        const W = 297,
+          H = 210;
+
+        // Deep Royal Navy Background
+        doc.setFillColor(15, 23, 42);
+        doc.rect(0, 0, W, H, "F");
+
+        // Gold Foil Double Borders
+        doc.setDrawColor(245, 158, 11);
+        doc.setLineWidth(2.6);
+        doc.roundedRect(11, 11, W - 22, H - 22, 6, 6, "S");
+        doc.setDrawColor(253, 230, 138);
+        doc.setLineWidth(0.7);
+        doc.roundedRect(16, 16, W - 32, H - 32, 4, 4, "S");
+
+        // Gold Corner Star Accents
+        doc.setFillColor(251, 191, 36);
+        [
+          [24, 24],
+          [W - 24, 24],
+          [24, H - 24],
+          [W - 24, H - 24],
+        ].forEach(([sx, sy]) => {
+          doc.circle(sx, sy, 2.2, "F");
+        });
+
+        // Top VIP Ribbon
+        doc.setFillColor(245, 158, 11);
+        doc.roundedRect(W / 2 - 72, 23, 144, 12, 3, 3, "F");
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("OFFICIAL VIP BIRTHDAY VOUCHER", W / 2, 31, {
+          align: "center",
+        });
+
+        // Huge ₹1,000 Centerpiece
+        doc.setTextColor(253, 230, 138);
+        doc.setFontSize(60);
+        doc.text("INR 1,000", W / 2, 70, { align: "center" });
+
+        doc.setTextColor(251, 191, 36);
+        doc.setFontSize(12.5);
+        doc.text(
+          "VALID FOR SHOPPING, FOOD, OR ANYTHING YOU WANT — ZERO ARGUMENTS",
+          W / 2,
+          81,
+          { align: "center" },
+        );
+
+        // Details Card
+        doc.setFillColor(30, 27, 75);
+        doc.setDrawColor(245, 158, 11);
+        doc.setLineWidth(0.6);
+        doc.roundedRect(30, 91, W - 60, 56, 4, 4, "FD");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(13);
+        doc.text(`Issued To:  ${CONFIG.recipientName}`, 42, 105);
+        doc.text(
+          `Issued By:  ${CONFIG.senderName} (Best Bhaiya Certified)`,
+          42,
+          116,
+        );
+        doc.text(`Date Issued:  ${todayStr}`, 42, 127);
+        doc.setTextColor(253, 230, 138);
+        doc.text("Coupon Code:  SMRITI-VIP-1000", 42, 138);
+
+        // Official Seal Circle
+        doc.setDrawColor(251, 191, 36);
+        doc.setLineWidth(1.2);
+        doc.circle(236, 119, 20, "S");
+        doc.setLineWidth(0.4);
+        doc.circle(236, 119, 17, "S");
+        doc.setTextColor(253, 230, 138);
+        doc.setFontSize(8.5);
+        doc.text("BEST BHAIYA", 236, 116, { align: "center" });
+        doc.text("CERTIFIED", 236, 122, { align: "center" });
+        doc.text("★ 2026 ★", 236, 128, { align: "center" });
+
+        // Footer
+        doc.setTextColor(203, 213, 225);
+        doc.setFont("helvetica", "italic");
+        doc.setFontSize(10);
+        doc.text(
+          "Zero complaints, zero arguments, 100% VIP treatment. Happy Birthday Smriti!",
+          W / 2,
+          166,
+          { align: "center" },
+        );
+
+        doc.save("Smriti_Birthday_Voucher.pdf");
+      }
+
+      // --- HELPER: DRAW CUTE VECTOR CHARACTER IN jsPDF ---
+      function drawPdfChar(doc, x, y, shirtRGB, isSister, mood) {
+        // Body
+        doc.setFillColor(...shirtRGB);
+        doc.setDrawColor(30, 27, 75);
+        doc.setLineWidth(0.7);
+        doc.roundedRect(x - 8, y + 7, 16, 18, 4, 4, "FD");
+
+        // Sister hair back
+        if (isSister) {
+          doc.setFillColor(30, 27, 75);
+          doc.circle(x, y, 8.8, "F");
+          doc.rect(x - 9, y, 18, 9, "F");
+        }
+
+        // Head
+        doc.setFillColor(253, 224, 197);
+        doc.circle(x, y, 7.2, "FD");
+
+        // Brother hair cap
+        if (!isSister) {
+          doc.setFillColor(30, 27, 75);
+          doc.roundedRect(x - 7.5, y - 8, 15, 5.2, 2.5, 2.5, "F");
+        }
+
+        // Eyes
+        doc.setFillColor(30, 27, 75);
+        doc.circle(x - 2.5, y - 0.5, 0.85, "F");
+        doc.circle(x + 2.5, y - 0.5, 0.85, "F");
+
+        // Mouth
+        doc.setDrawColor(30, 27, 75);
+        doc.setLineWidth(0.6);
+        if (mood === "happy") {
+          doc.line(x - 2.5, y + 2.5, x, y + 3.8);
+          doc.line(x, y + 3.8, x + 2.5, y + 2.5);
+        } else {
+          doc.line(x - 2, y + 2.8, x + 2, y + 2.8);
+        }
+      }
+
+      // --- COMIC TIER 1 (2-Panel Mini Teaser / Dummy Comic) ---
+      function generateComicTier1Pdf(jsPDF, todayStr) {
+        const doc = new jsPDF({
+          orientation: "landscape",
+          unit: "mm",
+          format: "a4",
+        });
+        const W = 297,
+          H = 210;
+
+        doc.setFillColor(255, 251, 235);
+        doc.rect(0, 0, W, H, "F");
+        doc.setDrawColor(30, 27, 75);
+        doc.setLineWidth(1.8);
+        doc.rect(10, 10, W - 20, H - 20);
+
+        // Header Banner
+        doc.setFillColor(30, 27, 75);
+        doc.rect(16, 16, W - 32, 22, "F");
+        doc.setTextColor(253, 230, 138);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(18);
+        doc.text("MINI BIRTHDAY COMIC STRIP (DEMO EDITION)", W / 2, 27, {
+          align: "center",
+        });
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9.5);
+        doc.text(`Starring Shwet & Smriti  •  ${todayStr}`, W / 2, 34, {
+          align: "center",
+        });
+
+        // Panel 1
+        doc.setFillColor(254, 243, 199);
+        doc.setDrawColor(30, 27, 75);
+        doc.setLineWidth(1.2);
+        doc.roundedRect(16, 46, 128, 132, 4, 4, "FD");
+        doc.setFillColor(30, 27, 75);
+        doc.roundedRect(22, 52, 34, 9, 2, 2, "F");
+        doc.setTextColor(253, 230, 138);
+        doc.setFontSize(9);
+        doc.text("PANEL 1", 39, 58, { align: "center" });
+
+        drawPdfChar(doc, 80, 132, [236, 72, 153], true, "neutral");
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(30, 72, 100, 26, 4, 4, "FD");
+        doc.setTextColor(30, 27, 75);
+        doc.setFontSize(12);
+        doc.text('Smriti: "Bhaiya, mera', 80, 83, { align: "center" });
+        doc.text('birthday gift kahan hai?"', 80, 91, { align: "center" });
+
+        // Panel 2
+        doc.setFillColor(224, 242, 254);
+        doc.roundedRect(153, 46, 128, 132, 4, 4, "FD");
+        doc.setFillColor(2, 132, 199);
+        doc.roundedRect(159, 52, 34, 9, 2, 2, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9);
+        doc.text("PANEL 2", 176, 58, { align: "center" });
+
+        drawPdfChar(doc, 217, 132, [79, 70, 229], false, "happy");
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(165, 72, 104, 32, 4, 4, "FD");
+        doc.setTextColor(30, 27, 75);
+        doc.setFontSize(11.5);
+        doc.text('Shwet: "Yeh lo 2-panel demo,', 217, 83, { align: "center" });
+        doc.text("budget tight hai!", 217, 90, { align: "center" });
+        doc.text('Happy Birthday Smriti!"', 217, 97, { align: "center" });
+
+        doc.setTextColor(100, 116, 139);
+        doc.setFontSize(9);
+        doc.text("Printed with sibling love by Shwet Bhaiya", W / 2, 192, {
+          align: "center",
+        });
+
+        doc.save("Smriti_Birthday_Comic.pdf");
+      }
+
+      // --- COMIC TIER 2 (Secretly Upgraded Full 4-Panel Illustrated Comic Strip) ---
+      function generateComicTier2Pdf(jsPDF, todayStr) {
+        const doc = new jsPDF({
+          orientation: "landscape",
+          unit: "mm",
+          format: "a4",
+        });
+        const W = 297,
+          H = 210;
+
+        doc.setFillColor(255, 251, 235);
+        doc.rect(0, 0, W, H, "F");
+        doc.setDrawColor(30, 27, 75);
+        doc.setLineWidth(1.8);
+        doc.rect(8, 8, W - 16, H - 16);
+
+        // Header Banner
+        doc.setFillColor(30, 27, 75);
+        doc.rect(14, 13, W - 28, 20, "F");
+        doc.setTextColor(253, 230, 138);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16);
+        doc.text("SIBLING CHRONICLES: SMRITI'S BIRTHDAY SPECIAL", W / 2, 23, {
+          align: "center",
+        });
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9);
+        doc.text(
+          `Collector's 4-Panel Edition  •  By ${CONFIG.senderName}  •  ${todayStr}`,
+          W / 2,
+          29.5,
+          { align: "center" },
+        );
+
+        const panels = [
+          {
+            x: 14,
+            y: 38,
+            bg: [30, 27, 75],
+            tag: "PANEL 1 • 2:00 AM",
+            tagBg: [251, 191, 36],
+            tagText: [30, 27, 75],
+          },
+          {
+            x: 151,
+            y: 38,
+            bg: [254, 243, 199],
+            tag: "PANEL 2 • MORNING",
+            tagBg: [30, 27, 75],
+            tagText: [253, 230, 138],
+          },
+          {
+            x: 14,
+            y: 118,
+            bg: [224, 242, 254],
+            tag: "PANEL 3 • THE QUIZ",
+            tagBg: [2, 132, 199],
+            tagText: [255, 255, 255],
+          },
+          {
+            x: 151,
+            y: 118,
+            bg: [253, 242, 248],
+            tag: "PANEL 4 • CELEBRATION!",
+            tagBg: [219, 39, 119],
+            tagText: [255, 255, 255],
+          },
+        ];
+
+        panels.forEach((p) => {
+          doc.setFillColor(...p.bg);
+          doc.setDrawColor(30, 27, 75);
+          doc.setLineWidth(1.1);
+          doc.roundedRect(p.x, p.y, 132, 74, 3, 3, "FD");
+
+          doc.setFillColor(...p.tagBg);
+          doc.roundedRect(p.x + 4, p.y + 4, 48, 7.5, 2, 2, "F");
+          doc.setTextColor(...p.tagText);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(7.5);
+          doc.text(p.tag, p.x + 28, p.y + 9.2, { align: "center" });
+        });
+
+        // Panel 1: 2:00 AM Shwet at laptop + coffee
+        drawPdfChar(doc, 46, 84, [99, 102, 241], false, "neutral");
+        doc.setFillColor(14, 165, 233);
+        doc.roundedRect(62, 86, 26, 15, 2, 2, "FD"); // Laptop
+        doc.setFillColor(245, 158, 11);
+        doc.roundedRect(94, 92, 9, 9, 1.5, 1.5, "FD"); // Coffee mug
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(22, 52, 116, 18, 3, 3, "FD");
+        doc.setTextColor(30, 27, 75);
+        doc.setFontSize(8.5);
+        doc.text('Shwet: "Physics done, Chemistry done...', 80, 59, {
+          align: "center",
+        });
+        doc.text('wait, birthday in 10 mins?!"', 80, 65.5, { align: "center" });
+
+        // Panel 2: Morning Smriti demanding real gift
+        drawPdfChar(doc, 182, 84, [236, 72, 153], true, "neutral");
+        drawPdfChar(doc, 252, 84, [79, 70, 229], false, "happy");
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(159, 52, 116, 18, 3, 3, "FD");
+        doc.setTextColor(30, 27, 75);
+        doc.text('Smriti: "Bhaiya! Practical toh theek hai,', 217, 59, {
+          align: "center",
+        });
+        doc.text('mera REAL birthday gift kahan hai?"', 217, 65.5, {
+          align: "center",
+        });
+
+        // Panel 3: The Quiz
+        drawPdfChar(doc, 46, 164, [79, 70, 229], false, "happy");
+        doc.setFillColor(30, 41, 59);
+        doc.roundedRect(64, 162, 10, 16, 1.5, 1.5, "FD"); // Phone
+        drawPdfChar(doc, 110, 164, [236, 72, 153], true, "neutral");
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(22, 132, 116, 18, 3, 3, "FD");
+        doc.setTextColor(30, 27, 75);
+        doc.text('Shwet: "Pehle 10 sawal pass kar aur', 80, 139, {
+          align: "center",
+        });
+        doc.text('maan le main Best Bhaiya hoon!"', 80, 145.5, {
+          align: "center",
+        });
+
+        // Panel 4: Celebration with Cake
+        drawPdfChar(doc, 182, 164, [236, 72, 153], true, "happy");
+        drawPdfChar(doc, 252, 164, [79, 70, 229], false, "happy");
+        // Birthday Cake
+        doc.setFillColor(244, 114, 182);
+        doc.roundedRect(207, 168, 20, 14, 2, 2, "FD");
+        doc.setFillColor(56, 189, 248);
+        doc.rect(216, 161, 2, 7, "F");
+        doc.setFillColor(245, 158, 11);
+        doc.circle(217, 159.5, 1.8, "F");
+
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(157, 132, 120, 19, 3, 3, "FD");
+        doc.setTextColor(219, 39, 119);
+        doc.setFontSize(8.2);
+        doc.text("Happy Birthday Smriti! Always got your back", 217, 139.5, {
+          align: "center",
+        });
+        doc.setTextColor(30, 27, 75);
+        doc.text("(even after complaining). — Shwet", 217, 146, {
+          align: "center",
+        });
+
+        doc.save("Smriti_Birthday_Comic.pdf");
+      }
+
+      /**
+       * =========================================================================
+       * 9. AUDIO TOGGLE, HIDDEN 5-TAP TESTER RESET & BOOTSTRAP
+       * =========================================================================
+       */
+      audioToggleBtn.addEventListener("click", () => {
+        isMuted = !isMuted;
+        audioIcon.textContent = isMuted ? "🔇" : "🔊";
+        if (isMuted) {
+          stopBirthdayMelody();
+          showToast("Music muted 🔇");
+        } else {
+          unlockAudioContext();
+          showToast("Music playing 🔊");
+          if (slides[currentSlideIdx]?.type === "fakeout") {
+            playBirthdayMelody();
+          }
+        }
+      });
+
+      // Hidden Tester Reset: Tap "shwet_bhaiya" header 5 times rapidly
+      let headerTapCount = 0;
+      let headerTapTimer = null;
+      profileHeaderTrigger.addEventListener("click", () => {
+        headerTapCount++;
+        clearTimeout(headerTapTimer);
+        if (headerTapCount >= 5) {
+          headerTapCount = 0;
+          try {
+            localStorage.removeItem(CONFIG.claimedKey);
+            localStorage.removeItem(CONFIG.secretUpgradeKey);
+            localStorage.removeItem(CONFIG.seenIdsKey);
+          } catch (_) {}
+          showToast("Tester Reset: Storage cleared! Reloading...");
+          setTimeout(() => location.reload(), 650);
+        } else {
+          headerTapTimer = setTimeout(() => {
+            headerTapCount = 0;
+          }, 1200);
+        }
+      });
+
+      window.addEventListener("resize", resizeFxCanvas);
+      window.onload = function () {
+        resizeFxCanvas();
+        spawnAmbientSparkles(26);
+        animateFx();
+        buildSlideDeck("first");
+        currentSlideIdx = 0;
+        renderCurrentSlide();
+      };
+    </script>
+  </body>
+</html>
